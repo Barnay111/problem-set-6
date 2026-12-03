@@ -1,27 +1,23 @@
-"""PS6, задача 3: сколько писем и сколько строк в каждом письме.
+"""PS6, задача 3: количество писем и сколько строк в каждом письме.
 
-Находим номера строк, где начинаются письма; размер письма —
-разница между началом следующего письма и началом текущего.
+Своя задача — свой класс-извлекатель: ядро не меняется (принцип O).
 """
-from common import mailbox_lines, write_output
+from typing import Sequence
+
+from mailbox_core import Extractor, run_task
 
 
-def message_sizes(lines: list[str]) -> list[int]:
-    starts = [index for index, line in enumerate(lines) if line.startswith("From ")]
-    bounds = starts + [len(lines)]
-    return [end - begin for begin, end in zip(bounds, bounds[1:])]
+class MessageSizes(Extractor):
+    title = "Всего писем"
+
+    def extract(self, lines: Sequence[str]) -> list[str]:
+        starts = [index for index, line in enumerate(lines) if line.startswith("From ")]
+        bounds = starts + [len(lines)]
+        sizes = [end - begin for begin, end in zip(bounds, bounds[1:])]
+        return [f"письмо {number}: {size} строк" for number, size in enumerate(sizes, start=1)]
 
 
-def main() -> None:
-    sizes = message_sizes(mailbox_lines())
-    body = [f"#{number:<3} {size} строк" for number, size in enumerate(sizes, start=1)]
-    if sizes:
-        body.append(
-            f"самое короткое: {min(sizes)}, самое длинное: {max(sizes)}, "
-            f"в среднем: {sum(sizes) / len(sizes):.1f} строк"
-        )
-    write_output(3, f"Всего писем: {len(sizes)}", body)
-
+MESSAGE_SIZES = MessageSizes()
 
 if __name__ == "__main__":
-    main()
+    run_task(MESSAGE_SIZES)

@@ -1,36 +1,19 @@
-"""PS6, задача 9: уникальные IP-адреса из заголовков "Received:".
+"""PS6, задача 9: уникальные IP-адреса из полей "Received:".
 
-Кандидаты ищем простым шаблоном, а проверяет их модуль ipaddress:
-он отбрасывает невозможные адреса и правильно сортирует их по числу,
-а не по тексту (10.0.0.2 идёт раньше 10.0.0.10).
+Сортировка по числовому значению адреса (10.0.0.2 раньше 10.0.0.10).
 """
 import ipaddress
-import re
-from collections import Counter
 
-from common import mailbox_lines, write_output
+from mailbox_core import RegexExtractor, UniqueCounted, run_task
 
-CANDIDATE = re.compile(r"\d+(?:\.\d+){3}")
+OCTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
+IPV4 = rf"(?<![\d.]){OCTET}(?:\.{OCTET}){{3}}(?!\.?\d)"
 
-
-def received_ips(lines: list[str]) -> Counter:
-    found = Counter()
-    for line in lines:
-        if not line.startswith("Received:"):
-            continue
-        for text in CANDIDATE.findall(line):
-            try:
-                found[ipaddress.IPv4Address(text)] += 1
-            except ipaddress.AddressValueError:
-                pass
-    return found
-
-
-def main() -> None:
-    ips = received_ips(mailbox_lines())
-    body = [f"{str(ip):<16} {ips[ip]:>3}" for ip in sorted(ips)]
-    write_output(9, f"Уникальных IP-адресов: {len(ips)}", body)
-
+UNIQUE_IPS = UniqueCounted(
+    RegexExtractor(IPV4, title="IP", line_filter=lambda line: line.startswith("Received:")),
+    title="Уникальных IP-адресов",
+    sort_key=ipaddress.IPv4Address,
+)
 
 if __name__ == "__main__":
-    main()
+    run_task(UNIQUE_IPS)

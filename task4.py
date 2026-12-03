@@ -1,13 +1,11 @@
 """PS6, задача 4: уникальные домены отправителей (по алфавиту)."""
-from collections import Counter
+from mailbox_core import RegexExtractor, UniqueCounted, run_task
 
-from common import frequency_table, sender_addresses, write_output
-
-
-def main() -> None:
-    domains = Counter(address.rpartition("@")[2].lower() for address in sender_addresses())
-    write_output(4, f"Уникальных доменов: {len(domains)}", frequency_table(domains, order=str))
-
+UNIQUE_DOMAINS = UniqueCounted(
+    RegexExtractor(r"^From: \S+?@([\w.-]+)", title="домены"),
+    title="Уникальных доменов",
+    sort_key=str.lower,
+)
 
 if __name__ == "__main__":
-    main()
+    run_task(UNIQUE_DOMAINS)
