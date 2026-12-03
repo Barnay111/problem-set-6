@@ -1,7 +1,3 @@
-"""PS6, задача 3: количество писем и сколько строк в каждом письме.
-
-Своя задача — свой класс-извлекатель: ядро не меняется (принцип O).
-"""
 from typing import Sequence
 
 from mailbox_core import Extractor, run_task

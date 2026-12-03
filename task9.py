@@ -1,7 +1,3 @@
-"""PS6, задача 9: уникальные IP-адреса из полей "Received:".
-
-Сортировка по числовому значению адреса (10.0.0.2 раньше 10.0.0.10).
-"""
 import ipaddress
 
 from mailbox_core import RegexExtractor, UniqueCounted, run_task

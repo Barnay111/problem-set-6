@@ -1,4 +1,3 @@
-"""PS6, задача 1: уникальные аккаунты отправителей и сколько писем от каждого."""
 from mailbox_core import RegexExtractor, UniqueCounted, run_task
 
 UNIQUE_ACCOUNTS = UniqueCounted(

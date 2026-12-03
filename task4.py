@@ -1,4 +1,3 @@
-"""PS6, задача 4: уникальные домены отправителей (по алфавиту)."""
 from mailbox_core import RegexExtractor, UniqueCounted, run_task
 
 UNIQUE_DOMAINS = UniqueCounted(
