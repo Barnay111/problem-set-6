@@ -1,25 +1,27 @@
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    lines = file.readlines()
+"""PS6, задача 3: сколько писем и сколько строк в каждом письме.
 
-emails_line_counts = []
-current_count = 0
+Находим номера строк, где начинаются письма; размер письма —
+разница между началом следующего письма и началом текущего.
+"""
+from common import mailbox_lines, write_output
 
-for line in lines:
-    if line.startswith("From "):
-        if current_count > 0:
-            emails_line_counts.append(current_count)
-        current_count = 1
-    elif current_count > 0:
-        current_count += 1
 
-if current_count > 0:
-    emails_line_counts.append(current_count)
+def message_sizes(lines: list[str]) -> list[int]:
+    starts = [index for index, line in enumerate(lines) if line.startswith("From ")]
+    bounds = starts + [len(lines)]
+    return [end - begin for begin, end in zip(bounds, bounds[1:])]
 
-result_lines = [f"Всего писем: {len(emails_line_counts)}"]
-for idx, count in enumerate(emails_line_counts, start=1):
-    result_lines.append(f"Письмо #{idx}: {count} строк")
 
-output_text = "\n".join(result_lines)
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    sizes = message_sizes(mailbox_lines())
+    body = [f"#{number:<3} {size} строк" for number, size in enumerate(sizes, start=1)]
+    if sizes:
+        body.append(
+            f"самое короткое: {min(sizes)}, самое длинное: {max(sizes)}, "
+            f"в среднем: {sum(sizes) / len(sizes):.1f} строк"
+        )
+    write_output(3, f"Всего писем: {len(sizes)}", body)
+
+
+if __name__ == "__main__":
+    main()

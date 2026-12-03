@@ -1,13 +1,16 @@
-import re
+"""PS6, задача 1: уникальные аккаунты отправителей.
 
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    content = file.read()
+Для каждого аккаунта показываем, сколько писем он отправил.
+"""
+from collections import Counter
 
-accounts = sorted(set(re.findall(r"^From:\s*([a-zA-Z0-9._-]+)@", content, re.MULTILINE)))
+from common import frequency_table, sender_addresses, write_output
 
-result_lines = [f"Уникальных аккаунтов отправителей: {len(accounts)}"] + accounts
-output_text = "\n".join(result_lines)
 
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    accounts = Counter(address.partition("@")[0] for address in sender_addresses())
+    write_output(1, f"Уникальных аккаунтов: {len(accounts)}", frequency_table(accounts))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,13 +1,13 @@
-import re
+"""PS6, задача 4: уникальные домены отправителей (по алфавиту)."""
+from collections import Counter
 
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    content = file.read()
+from common import frequency_table, sender_addresses, write_output
 
-domains = sorted(set(re.findall(r"^From:\s*[a-zA-Z0-9._-]+@([a-zA-Z0-9.-]+)", content, re.MULTILINE)))
 
-result_lines = [f"Уникальных доменов отправителей: {len(domains)}"] + domains
-output_text = "\n".join(result_lines)
+def main() -> None:
+    domains = Counter(address.rpartition("@")[2].lower() for address in sender_addresses())
+    write_output(4, f"Уникальных доменов: {len(domains)}", frequency_table(domains, order=str))
 
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+
+if __name__ == "__main__":
+    main()
