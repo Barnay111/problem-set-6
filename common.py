@@ -25,4 +25,4 @@ def frequency_table(counter: Counter, order=None) -> list[str]:
 def write_output(task: int, header: str, body: list[str]) -> None:
     text = "\n".join([header, *body])
     print(text)
-    (HERE / f"output{task}.txt").write_text(text + "\n", encoding="utf-8")
+    (HERE / "output.txt").write_text(text + "\n", encoding="utf-8")
